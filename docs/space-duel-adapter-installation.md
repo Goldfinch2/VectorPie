@@ -74,42 +74,78 @@ At **J2**, **pin 1 / +5.1 V goes to the barrel plug's center contact**; **pin 2 
 
 ## Original cabinet controls: J4 and J7
 
-**Optional: complete this step only if you want to use the original cabinet controls.**
+If you use the original controls, unplug the cabinet and wire **J4 IPAC2-IN** and **J7 IPAC2-IN EXTRA** to the I-PAC2. Connect the shared terminals below, then follow **only the table for your cabinet**.
 
-Wire the used **J4 IPAC2-IN** and **J7 IPAC2-IN EXTRA** terminals to I-PAC2 inputs, and connect GND to I-PAC2 GND. Use the printed column for **SPACE DUEL**, **GRAVITAR**, or **BLACK WIDOW**. There is no cabinet-selector switch; leave the positions marked **UNUSED** disconnected for your cabinet.
+Use the matching column printed on the adapter to identify each terminal. `J4-8` means pin 8 of J4. Leave positions marked **UNUSED** open. Keep the button LED wires on J6 separate from the switch inputs.
 
-### J4 controls
+The tables use the I-PAC2 screw terminal labels and [Ultimarc's default keyboard assignments](https://www.ultimarc.com/control-interfaces/i-pacs/i-pac2/). The last column shows the key sent when you press that control on its own.
 
-| J4 pin | Space Duel | Gravitar | Black Widow |
+### Shared wiring for all three cabinets
+
+| Adapter | Label | I-PAC2 terminal | Function |
 |---|---|---|---|
-| 1 | LEFT2 | UNUSED | FIREUP |
-| 2 | THRUST1 | UNUSED | UNUSED |
-| 3 | SHIELD1 | UNUSED | FIRERT |
-| 4 | LEFT1 | UNUSED | FIREDN |
-| 5 | SELECT | START2 | START2 |
-| 6 | THRUST2 | START1 | START1 |
-| 7 | FIRE2 | FIRE | MOVLT |
-| 8 | FIRE1 | SHIELD | MOVRT |
-| 9 | START | THRUST | UNUSED |
-| 10 | RIGHT2 | LEFT | MOVUP |
-| 11 | RIGHT1 | RIGHT | MOVDN |
-| 12 | GND | GND | GND |
+| J4-12 or J7-1 | GND | **GND** | One ground wire serves all switches |
+| J7-4 | COIN | **1COIN** | Key **5**. Left, right and auxiliary coin switches share this input |
+| J7-3 | TEST | **1A** (optional) | Program this input to **F2** in WinIPAC for service mode. Its factory key is **P** |
+| J7-2 | SLAM | Leave open by default | If needed, use a spare input such as **1B** and remap it for tilt. Its factory key is **Enter** |
 
-### J7 additional controls
+Choose [Space Duel](#space-duel), [Gravitar](#gravitar) or [Black Widow](#black-widow).
 
-| J7 pin | Space Duel | Gravitar | Black Widow |
+### Space Duel
+
+**START** goes to Start 1. **SELECT** goes to Start 2. Both players use switch 1 for fire, switch 2 for thrust and switch 3 for shields. Player 2's shield is on **J7**.
+
+| Adapter | Label | I-PAC2 terminal | Default key |
 |---|---|---|---|
-| 1 | GND | GND | GND |
-| 2 | SLAM | SLAM | SLAM |
-| 3 | TEST | TEST | TEST |
-| 4 | COIN | COIN | COIN |
-| 5 | SHIELD2 | UNUSED | FIRELT |
+| J4-1 | LEFT2 | **2LEFT** | D |
+| J4-2 | THRUST1 | **1SW2** | Left Alt |
+| J4-3 | SHIELD1 | **1SW3** | Space |
+| J4-4 | LEFT1 | **1LEFT** | Left arrow |
+| J4-5 | SELECT | **2STRT** | 2 |
+| J4-6 | THRUST2 | **2SW2** | S |
+| J4-7 | FIRE2 | **2SW1** | A |
+| J4-8 | FIRE1 | **1SW1** | Left Ctrl |
+| J4-9 | START | **1STRT** | 1 |
+| J4-10 | RIGHT2 | **2RGHT** | G |
+| J4-11 | RIGHT1 | **1RGHT** | Right arrow |
+| J7-5 | SHIELD2 | **2SW3** | Q |
 
-Pin numbers are electrical terminal numbers, not a left-to-right view of the drawing. Use the board legend to identify each terminal. A 1 or 2 after a Space Duel control means player 1 or player 2; MOV and FIRE distinguish Black Widow's movement and firing sticks; LT, RT, and DN mean left, right, and down.
+### Gravitar
 
-J7 COIN is the shared coin input. TEST is the cabinet's self-test switch; connect and map it as a service/test input if wanted. SLAM is the slam/tilt switch and can be left unused if it is not part of your setup.
+Both players use the same flight controls. Leave J4-1 through J4-4 and J7-5 open.
 
-Connect each used control to its chosen I-PAC2 input, then map it in **Settings → CONTROLS → CONFIGURE INPUTS...**. See [Input Mapping](../README.md#input-mapping).
+| Adapter | Label | I-PAC2 terminal | Default key |
+|---|---|---|---|
+| J4-5 | START2 | **2STRT** | 2 |
+| J4-6 | START1 | **1STRT** | 1 |
+| J4-7 | FIRE | **1SW1** | Left Ctrl |
+| J4-8 | SHIELD | **1SW3** | Space |
+| J4-9 | THRUST | **1SW2** | Left Alt |
+| J4-10 | LEFT | **1LEFT** | Left arrow |
+| J4-11 | RIGHT | **1RGHT** | Right arrow |
+
+### Black Widow
+
+Wire the **left stick** (movement) to the player 1 directions and the **right stick** (firing) to the player 2 directions. Fire left is on **J7**. Leave J4-2 and J4-9 open.
+
+| Adapter | Label | I-PAC2 terminal | Default key |
+|---|---|---|---|
+| J4-1 | FIREUP | **2UP** | R |
+| J4-3 | FIRERT | **2RGHT** | G |
+| J4-4 | FIREDN | **2DOWN** | F |
+| J4-5 | START2 | **2STRT** | 2 |
+| J4-6 | START1 | **1STRT** | 1 |
+| J4-7 | MOVLT | **1LEFT** | Left arrow |
+| J4-8 | MOVRT | **1RGHT** | Right arrow |
+| J4-10 | MOVUP | **1UP** | Up arrow |
+| J4-11 | MOVDN | **1DOWN** | Down arrow |
+| J7-5 | FIRELT | **2LEFT** | D |
+
+When testing Black Widow, move and fire in different directions at the same time. If either stick is mapped incorrectly, open the game's MAME input settings. Assign **P1 Left** stick directions to the arrows and **P1 Right** stick directions to **R** (up), **F** (down), **D** (left) and **G** (right). MAME treats both sticks as player 1 controls.
+
+### Check the controls
+
+At first startup, test coin, start and each control in the cabinet's game. If you use custom keys, adjust shared bindings in **Settings → CONTROLS → CONFIGURE INPUTS...** and choose **SAVE AND EXIT**. For controls specific to one game, use that game's MAME input settings. See [Input Mapping](../README.md#input-mapping).
 
 ## Original button LEDs: J6
 
