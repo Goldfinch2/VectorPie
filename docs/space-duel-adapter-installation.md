@@ -74,78 +74,65 @@ At **J2**, **pin 1 / +5.1 V goes to the barrel plug's center contact**; **pin 2 
 
 ## Original cabinet controls: J4 and J7
 
-If you use the original controls, unplug the cabinet and wire **J4 IPAC2-IN** and **J7 IPAC2-IN EXTRA** to the I-PAC2. Connect the shared terminals below, then follow **only the table for your cabinet**.
-
-Use the matching column printed on the adapter to identify each terminal. `J4-8` means pin 8 of J4. Leave positions marked **UNUSED** open. Keep the button LED wires on J6 separate from the switch inputs.
-
-The tables use the I-PAC2 screw terminal labels and [Ultimarc's default keyboard assignments](https://www.ultimarc.com/control-interfaces/i-pacs/i-pac2/). The last column shows the key sent when you press that control on its own.
-
-### Shared wiring for all three cabinets
-
-| Adapter | Label | I-PAC2 terminal | Function |
-|---|---|---|---|
-| J4-12 or J7-1 | GND | **GND** | One ground wire serves all switches |
-| J7-4 | COIN | **1COIN** | Key **5**. Left, right and auxiliary coin switches share this input |
-| J7-3 | TEST | **1A** (optional) | Program this input to **F2** in WinIPAC for service mode. Its factory key is **P** |
-| J7-2 | SLAM | Leave open by default | If needed, use a spare input such as **1B** and remap it for tilt. Its factory key is **Enter** |
-
-Choose [Space Duel](#space-duel), [Gravitar](#gravitar) or [Black Widow](#black-widow).
-
 ### Space Duel
 
-**START** goes to Start 1. **SELECT** goes to Start 2. Both players use switch 1 for fire, switch 2 for thrust and switch 3 for shields. Player 2's shield is on **J7**.
-
-| Adapter | Label | I-PAC2 terminal | Default key |
-|---|---|---|---|
-| J4-1 | LEFT2 | **2LEFT** | D |
-| J4-2 | THRUST1 | **1SW2** | Left Alt |
-| J4-3 | SHIELD1 | **1SW3** | Space |
-| J4-4 | LEFT1 | **1LEFT** | Left arrow |
-| J4-5 | SELECT | **2STRT** | 2 |
-| J4-6 | THRUST2 | **2SW2** | S |
-| J4-7 | FIRE2 | **2SW1** | A |
-| J4-8 | FIRE1 | **1SW1** | Left Ctrl |
-| J4-9 | START | **1STRT** | 1 |
-| J4-10 | RIGHT2 | **2RGHT** | G |
-| J4-11 | RIGHT1 | **1RGHT** | Right arrow |
-| J7-5 | SHIELD2 | **2SW3** | Q |
+| Adapter | Label | Control / MAME input | I-PAC2 terminal | [Default key](https://www.ultimarc.com/control-interfaces/i-pacs/i-pac2/) |
+|---|---|---|---|---|
+| J4-1 | LEFT2 | P2 rotate left | **2LEFT** | D |
+| J4-2 | THRUST1 | P1 thrust (Button 2) | **1SW2** | Left Alt |
+| J4-3 | SHIELD1 | P1 shield (Button 3) | **1SW3** | Space |
+| J4-4 | LEFT1 | P1 rotate left | **1LEFT** | Left arrow |
+| J4-5 | SELECT | Game select (Start 2) | **2STRT** | 2 |
+| J4-6 | THRUST2 | P2 thrust (Button 2) | **2SW2** | S |
+| J4-7 | FIRE2 | P2 fire (Button 1) | **2SW1** | A |
+| J4-8 | FIRE1 | P1 fire (Button 1) | **1SW1** | Left Ctrl |
+| J4-9 | START | Start 1 | **1STRT** | 1 |
+| J4-10 | RIGHT2 | P2 rotate right | **2RGHT** | G |
+| J4-11 | RIGHT1 | P1 rotate right | **1RGHT** | Right arrow |
+| J4-12 or J7-1 | GND | Common ground for all switches | **GND** (one wire) | — |
+| J7-2 | SLAM | Tilt (optional) | Leave open or remap **1B** | Enter |
+| J7-3 | TEST | Service (optional) | **1A** | P (set to F2 in WinIPAC) |
+| J7-4 | COIN | Left, right and auxiliary coin switches | **1COIN** | 5 |
+| J7-5 | SHIELD2 | P2 shield (Button 3) | **2SW3** | Q |
 
 ### Gravitar
 
-Both players use the same flight controls. Leave J4-1 through J4-4 and J7-5 open.
-
-| Adapter | Label | I-PAC2 terminal | Default key |
-|---|---|---|---|
-| J4-5 | START2 | **2STRT** | 2 |
-| J4-6 | START1 | **1STRT** | 1 |
-| J4-7 | FIRE | **1SW1** | Left Ctrl |
-| J4-8 | SHIELD | **1SW3** | Space |
-| J4-9 | THRUST | **1SW2** | Left Alt |
-| J4-10 | LEFT | **1LEFT** | Left arrow |
-| J4-11 | RIGHT | **1RGHT** | Right arrow |
+| Adapter | Label | Control / MAME input | I-PAC2 terminal | [Default key](https://www.ultimarc.com/control-interfaces/i-pacs/i-pac2/) |
+|---|---|---|---|---|
+| J4-1 to J4-4 | UNUSED | — | Leave open | — |
+| J4-5 | START2 | Start 2 | **2STRT** | 2 |
+| J4-6 | START1 | Start 1 | **1STRT** | 1 |
+| J4-7 | FIRE | Shared fire (Button 1) | **1SW1** | Left Ctrl |
+| J4-8 | SHIELD | Shared shield (Button 3) | **1SW3** | Space |
+| J4-9 | THRUST | Shared thrust (Button 2) | **1SW2** | Left Alt |
+| J4-10 | LEFT | Rotate left (shared) | **1LEFT** | Left arrow |
+| J4-11 | RIGHT | Rotate right (shared) | **1RGHT** | Right arrow |
+| J4-12 or J7-1 | GND | Common ground for all switches | **GND** (one wire) | — |
+| J7-2 | SLAM | Tilt (optional) | Leave open or remap **1B** | Enter |
+| J7-3 | TEST | Service (optional) | **1A** | P (set to F2 in WinIPAC) |
+| J7-4 | COIN | Left, right and auxiliary coin switches | **1COIN** | 5 |
+| J7-5 | UNUSED | — | Leave open | — |
 
 ### Black Widow
 
-Wire the **left stick** (movement) to the player 1 directions and the **right stick** (firing) to the player 2 directions. Fire left is on **J7**. Leave J4-2 and J4-9 open.
-
-| Adapter | Label | I-PAC2 terminal | Default key |
-|---|---|---|---|
-| J4-1 | FIREUP | **2UP** | R |
-| J4-3 | FIRERT | **2RGHT** | G |
-| J4-4 | FIREDN | **2DOWN** | F |
-| J4-5 | START2 | **2STRT** | 2 |
-| J4-6 | START1 | **1STRT** | 1 |
-| J4-7 | MOVLT | **1LEFT** | Left arrow |
-| J4-8 | MOVRT | **1RGHT** | Right arrow |
-| J4-10 | MOVUP | **1UP** | Up arrow |
-| J4-11 | MOVDN | **1DOWN** | Down arrow |
-| J7-5 | FIRELT | **2LEFT** | D |
-
-When testing Black Widow, move and fire in different directions at the same time. If either stick is mapped incorrectly, open the game's MAME input settings. Assign **P1 Left** stick directions to the arrows and **P1 Right** stick directions to **R** (up), **F** (down), **D** (left) and **G** (right). MAME treats both sticks as player 1 controls.
-
-### Check the controls
-
-At first startup, test coin, start and each control in the cabinet's game. If you use custom keys, adjust shared bindings in **Settings → CONTROLS → CONFIGURE INPUTS...** and choose **SAVE AND EXIT**. For controls specific to one game, use that game's MAME input settings. See [Input Mapping](../README.md#input-mapping).
+| Adapter | Label | Control / MAME input | I-PAC2 terminal | [Default key](https://www.ultimarc.com/control-interfaces/i-pacs/i-pac2/) |
+|---|---|---|---|---|
+| J4-1 | FIREUP | P1 right stick · fire up | **2UP** | R |
+| J4-2 | UNUSED | — | Leave open | — |
+| J4-3 | FIRERT | P1 right stick · fire right | **2RGHT** | G |
+| J4-4 | FIREDN | P1 right stick · fire down | **2DOWN** | F |
+| J4-5 | START2 | Start 2 | **2STRT** | 2 |
+| J4-6 | START1 | Start 1 | **1STRT** | 1 |
+| J4-7 | MOVLT | P1 left stick · move left | **1LEFT** | Left arrow |
+| J4-8 | MOVRT | P1 left stick · move right | **1RGHT** | Right arrow |
+| J4-9 | UNUSED | — | Leave open | — |
+| J4-10 | MOVUP | P1 left stick · move up | **1UP** | Up arrow |
+| J4-11 | MOVDN | P1 left stick · move down | **1DOWN** | Down arrow |
+| J4-12 or J7-1 | GND | Common ground for all switches | **GND** (one wire) | — |
+| J7-2 | SLAM | Tilt (optional) | Leave open or remap **1B** | Enter |
+| J7-3 | TEST | Service (optional) | **1A** | P (set to F2 in WinIPAC) |
+| J7-4 | COIN | Left, right and auxiliary coin switches | **1COIN** | 5 |
+| J7-5 | FIRELT | P1 right stick · fire left | **2LEFT** | D |
 
 ## Original button LEDs: J6
 
@@ -164,7 +151,7 @@ Do not connect a numbered PACLED64 output to J6 GND. In **Settings → LEDS → 
 1. Check both cabinet connector alignments, J2 polarity, GPIO seating, and all cable connections before switching on.
 2. Boot VectorPie and confirm **Settings → DVG → HARDWARE** reports **BEAMFORGE**. Follow the [BeamForge first-startup steps](beamforge-installation.md#first-startup) for monitor configuration and calibration.
 3. Check **Settings → AUDIO → OUTPUT** reports the intended device. Start with a low **MASTER VOLUME**, then raise it while checking the cabinet speaker.
-4. Test every button or joystick direction and the coin input. Configure the two LED outputs if PACLED64 is fitted.
+4. Test coin, start and each control in the cabinet's game. For twin sticks, check simultaneous movement and firing. Configure the two LED outputs if PACLED64 is fitted.
 
 | Symptom | Check |
 |---|---|
@@ -172,7 +159,7 @@ Do not connect a numbered PACLED64 output to J6 GND. In **Settings → LEDS → 
 | BeamForge is not detected | Separate USB data cable from the upper blue Pi socket to BeamForge |
 | No picture or missing colors | J5 vector cable and the matching cabinet harness connections |
 | No sound | Dongle output socket, J3 cable, selected audio output, volume, and original cabinet amplifier |
-| Wrong controls | Correct cabinet legend column, J4/J7 wiring, and input mapping |
+| Wrong controls | Match J4/J7 to the printed cabinet column. For shared changes, use **Settings → CONTROLS → CONFIGURE INPUTS... → SAVE AND EXIT**. For a single game, use its MAME input settings. See [Input Mapping](../README.md#input-mapping). |
 | LEDs do not work | PACLED64 USB, J2 barrel-lead polarity, numbered outputs 1/2, and LED setup |
 
 The board also provides mounting for an original USB-DVG. If using it instead of BeamForge, use its appropriate USB cable and mounting hardware; the Pi/BeamForge stacking instructions apply only to the illustrated configuration.
