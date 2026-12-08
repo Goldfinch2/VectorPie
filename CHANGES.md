@@ -1,3 +1,16 @@
+### vectorpie-1.1.16
+
+
+● What's new
+
+  Added DELETE TRACKS.
+
+  Added update notices for VectorPie, firmware, games and screensavers.
+
+  Re-factored common menu items.
+
+
+
 ### vectorpie-1.1.15
 
 

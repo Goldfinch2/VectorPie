@@ -186,15 +186,15 @@ Supported boards: **PacLED64**, **NanoLed**, **PacDrive** and **I-PAC Ultimate I
   - **OTHER** — a cabinet lamp no game uses (a menu button); steady while the menu is up
 - **INPUT** — press the control the lamp sits over. A joystick has one lamp and several inputs: press all its directions. SPINNER and TRACKBALL fill in their axis by themselves; turn the control to override it.
 
-Nothing is written until **SAVE AND EXIT**; leaving with unsaved changes asks first. **CLEAR CONFIG** wipes the board's outputs and colors (press twice). A board that is configured but not connected shows in red; clearing it is all that page offers.
+Nothing is written until **SAVE AND EXIT**; leaving with unsaved changes asks first. **CLEAR CONFIG** wipes the board's outputs and colors. A board that is configured but not connected shows in red; clearing it is all that page offers.
 
 ### Cabinet colors
 
-**CABINET COLORS** colors the lamps no game owns — coins, starts, the menu button. OUTPUT picks the lamp (it lights alone); TYPE says what it is to the cabinet (coin1, start1, the menu button, other). The color follows that, so it survives rewiring. Default is red for all. Starts light only when the game drives them. **RESET TO DEFAULT** restores the defaults (press twice).
+**CABINET COLORS** colors the lamps no game owns — coins, starts, the menu button. OUTPUT picks the lamp (it lights alone); TYPE says what it is to the cabinet (coin1, start1, the menu button, other). The color follows that, so it survives rewiring. Default is red for all. Starts light only when the game drives them. **RESET TO DEFAULT** restores the defaults.
 
 ### Game colors
 
-**GAME COLORS** recolors one game's controls — fire red, thrust white — for every revision of the title, however the panel is wired. Every game ships with colors and a voice tour. OUTPUT picks the lamp (it lights alone, in its color); TYPE is its wiring type, ROLE what it does in that game (fire, rotate…); **RESET TO DEFAULT** restores the shipped look (press twice).
+**GAME COLORS** recolors one game's controls — fire red, thrust white — for every revision of the title, however the panel is wired. Every game ships with colors and a voice tour. OUTPUT picks the lamp (it lights alone, in its color); TYPE is its wiring type, ROLE what it does in that game (fire, rotate…); **RESET TO DEFAULT** restores the shipped look.
 
 Every color picker offers the same twelve colors, plus black for off.
 
@@ -216,8 +216,9 @@ An animation is a list of frames; a frame is which lamps are lit, in what color.
 - **LAMP** walks every lamp on the cabinet by address; while the cursor is on LAMP or COLOR the picked lamp shows at full on the panel (blinking white if it isn't lit) with the frame's other lamps dimmed to a twentieth, and `*` marks the ones already in the frame. Select puts it in, in **COLOR**, or takes it out. The other rows show the whole frame.
 - **COLOR** is the twelve colors and **RANDOM** (a fresh color each time the frame plays). Changing it recolors the picked lamp; on a PacDrive lamp it just reads **ON**.
 - **CLEAR FRAME** turns every lamp off.
+- **BACK** returns to LED SHOW.
 
-Nothing is written until **SAVE AND EXIT**; leaving with unsaved changes asks first. **CLEAR ANIMATION** deletes every frame (press twice).
+Nothing is written until **SAVE AND EXIT**; leaving with unsaved changes asks first. **CLEAR ANIMATION** deletes every frame.
 
 ---
 
@@ -254,11 +255,15 @@ A launched game pauses the playlist; it resumes where it was when the game exits
 
 The screensaver light show follows the beat once each track has a **beat map**. **Settings → MENU MUSIC & SOUNDS → GENERATE BEAT MAPS...** makes them, about half a minute per track; **Cancel** stops it and a later run picks up where it left off. A track without a map gets the breathing show.
 
-A map is a `.beats` file beside its track. Importing from USB copies any already on the drive.
+A map is a `.beats` file beside its track. ADD TRACKS copies any already on the drive.
 
-### Importing from USB
+### Adding tracks
 
-**Settings → MENU MUSIC & SOUNDS → IMPORT ⏏** copies `.mp3` / `.ogg` tracks from a drive's `playlist/` folder into the playlist, its `themes/` folder into the themes, and its `radio/` folder (DJ announcements) into `/persistent/vector_pie_menu_dir/radio`; a missing folder is skipped. Left/Right picks **ADD** (keep what's there, add the rest) or **REPLACE** (empty the destination first). REPLACE asks for a second press.
+**Settings → MENU MUSIC & SOUNDS → ADD TRACKS...** copies `.mp3` / `.ogg` tracks from a USB drive: its `playlist/` folder into the playlist, its `themes/` folder into the themes, and its `radio/` folder (DJ announcements) into `/persistent/vector_pie_menu_dir/radio`; a missing folder is skipped. The page shows how many tracks the drive has. On **MODE**, Left/Right picks **ADD** (keep what's there, add the rest) or **REPLACE** (empty the destination first), and Select copies; REPLACE asks first.
+
+### Deleting tracks
+
+**Settings → MENU MUSIC & SOUNDS → DELETE TRACKS...** lists the playlist, with the cursor on the track that was playing. The music pauses; the track under the cursor plays for 10 seconds, from a third of the way in. Left/Right moves through the tracks, Select marks or unmarks one, Up/Down goes to **DELETE** and **EXIT**. DELETE asks first, then removes the marked tracks with their beat maps. Long titles scroll. Leaving the page resumes the music where it was.
 
 Prepare the drive:
 
@@ -317,6 +322,7 @@ Sections: GAMES, SCREENSAVERS, AUDIO, BACKUP, SYSTEM, DVG, CONTROLS, DISPLAY, ME
 | BACKUP   | SAVE ⏏         | Save settings to a USB drive. See [Backup Save / Restore](#backup-save--restore). |
 | BACKUP   | RESTORE ⏏      | Restore them from the drive. |
 | SYSTEM   | VECTORPIE UPDATE... | The update page: checks online, shows the release notes, UPDATE applies. See [Software Updates](#software-updates). |
+| SYSTEM   | CHECK FOR UPDATES | Once a day, check for updates to VectorPie, the vector board and the installed games and screensavers. See [Software Updates](#software-updates). |
 | SYSTEM   | EXIT TO SHELL  | Leave the menu for a Linux prompt |
 | DVG      | DVG            | Vector board output on/off |
 | DVG      | HARDWARE       | The connected board: BEAMFORGE or USB-DVG. OTHER is an unrecognized board: it gets no firmware updates. |
@@ -341,7 +347,8 @@ Sections: GAMES, SCREENSAVERS, AUDIO, BACKUP, SYSTEM, DVG, CONTROLS, DISPLAY, ME
 | MENU MUSIC & SOUNDS | TYPE   | **THEME**, **PLAYLIST** or **NONE** (no music) |
 | MENU MUSIC & SOUNDS | THEME  | The looping theme track; previews as you cycle. Grayed with PLAYLIST and NONE. |
 | MENU MUSIC & SOUNDS | PLAYLIST SHUFFLE | Random or alphabetical order. Grayed with THEME and NONE. |
-| MENU MUSIC & SOUNDS | IMPORT ⏏ | Copy tracks from a USB drive — `playlist/`, `themes/`, and `radio/` folders. Left/Right: **ADD** or **REPLACE**; REPLACE asks twice. |
+| MENU MUSIC & SOUNDS | ADD TRACKS... | Copy tracks from a USB drive — `playlist/`, `themes/`, and `radio/` folders — adding to or replacing what's there. See [Adding tracks](#adding-tracks). |
+| MENU MUSIC & SOUNDS | DELETE TRACKS... | Preview the playlist's tracks and delete the ones you mark, with their beat maps. See [Deleting tracks](#deleting-tracks). |
 | MENU MUSIC & SOUNDS | GENERATE BEAT MAPS... | Make the beat maps the screensaver light show follows. Cancel stops and keeps what's done. See [Beat maps](#beat-maps). |
 | MENU MUSIC & SOUNDS | MENU SOUNDS | Volume of the menu's navigation and select sounds; 0 turns them off. A ding plays at the new level. |
 | LEDS     | LED EFFECTS    | Light each game's controls when it launches. |
@@ -408,10 +415,12 @@ Any mounted USB drive works. The row reports the result.
 
 VectorPie updates itself over the internet from the settings menu, without reflashing. It shows the release notes first and keeps your settings. If the new version fails to boot, the Pi returns to the previous one. The vector board's firmware is updated the same way.
 
+VectorPie can tell you when something is new. Once a day it checks online for a newer VectorPie, a newer firmware for your vector board, and newer versions of the games and screensavers you installed. Each settings row that installs one then shows what's waiting: **VECTORPIE UPDATE...**, the board's **UPDATE...**, and **INSTALL...** under GAMES and SCREENSAVERS. Turn it off with **SYSTEM → CHECK FOR UPDATES**.
+
 ### How to update
 
 1. Connect to a network (see [Wi-Fi Configuration](#wi-fi-configuration))
-2. **SYSTEM → VECTORPIE UPDATE...** opens the update page, which checks online: **CHECKING**, then **UP TO DATE (*version*)**, **UPDATE AVAILABLE: *version***, or **OFFLINE**, with the latest version's release notes in a box below it (Up/Down scroll, Left/Right a page). The cursor lands on **UPDATE** when there is one, else on **EXIT**
+2. **SYSTEM → VECTORPIE UPDATE...** opens the update page, which checks online: **CHECKING**, then **UP TO DATE (*version*)**, **UPDATE AVAILABLE: *version***, or **OFFLINE**, with the latest version's release notes in a box below it. The cursor lands on the release notes: Left/Right scroll them a page at a time, Up/Down move to **UPDATE** and **EXIT**
 3. **UPDATE** applies (grayed when you already run that version): **DOWNLOADING → VERIFYING → APPLYING**, then the Pi reboots into the new version. **EXIT** or CANCEL returns to Settings
 
 An update takes 10–15 minutes. Power loss during it is safe — the previous version stays until the new one boots — but let it finish.
@@ -527,7 +536,7 @@ Even if the computer can mount the Pi's Linux partitions, don't. Files written w
 
 - **Network share** — `\\<pi-ip-address>\pi` (see [Accessing the Pi from a Windows PC](#accessing-the-pi-from-a-windows-pc))
 - **SSH** — `ssh pi@<pi-ip-address>`
-- **USB drive** — music through **MENU MUSIC & SOUNDS → IMPORT ⏏**, settings through **BACKUP → SAVE ⏏ / RESTORE ⏏**
+- **USB drive** — music through **MENU MUSIC & SOUNDS → ADD TRACKS...**, settings through **BACKUP → SAVE ⏏ / RESTORE ⏏**
 
 ---
 
