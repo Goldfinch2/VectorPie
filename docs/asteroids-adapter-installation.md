@@ -74,28 +74,37 @@ At **J2**, **pin 1 / +5.1 V goes to the barrel plug's center contact**; **pin 2 
 
 ## Original cabinet controls: J4
 
-**Optional: complete this step only if you want to use the original cabinet controls.**
+### Asteroids
 
-Wire the used **J4 IPAC2-IN** terminals to I-PAC2 inputs, and connect GND to I-PAC2 GND. Use the printed **ASTEROIDS** or **ASTEROIDS DELUXE** column for your cabinet; several signals change position. There is no cabinet-selector switch.
+| Adapter | Label | Control / MAME input | I-PAC2 terminal | [Default key](https://www.ultimarc.com/control-interfaces/i-pacs/i-pac2/) |
+|---|---|---|---|---|
+| J4-1 or J4-12 | GND | Common ground for all switches | **GND** (one wire) | — |
+| J4-2 | START2 | Start 2 | **2STRT** | 2 |
+| J4-3 | COINL | Left coin (Coin 1) | **1COIN** (shared) | 5 |
+| J4-4 | COINC | Center coin (Coin 1) | **1COIN** (shared) | 5 |
+| J4-5 | COINR | Right coin (Coin 1) | **1COIN** (shared) | 5 |
+| J4-6 | START1 | Start 1 | **1STRT** | 1 |
+| J4-7 | HYPERSPACE | Hyperspace (Button 3) | **1SW3** | Space |
+| J4-8 | THRUST | Thrust (Button 2) | **1SW2** | Left Alt |
+| J4-9 | FIRE | Fire (Button 1) | **1SW1** | Left Ctrl |
+| J4-10 | LEFT | Rotate left | **1LEFT** | Left arrow |
+| J4-11 | RIGHT | Rotate right | **1RGHT** | Right arrow |
 
-| J4 pin | Asteroids | Asteroids Deluxe |
-|---|---|---|
-| 1 | GND | GND |
-| 2 | START2 | COINL |
-| 3 | COINL | START2 |
-| 4 | COINC | START1 |
-| 5 | COINR | COINR |
-| 6 | START1 | COINC |
-| 7 | HYPERSPACE | SHIELD |
-| 8 | THRUST | THRUST |
-| 9 | FIRE | FIRE |
-| 10 | LEFT | RIGHT |
-| 11 | RIGHT | LEFT |
-| 12 | GND | GND |
+### Asteroids Deluxe
 
-Pin numbers are electrical terminal numbers, not a left-to-right view of the drawing. Use the board legend to identify each terminal.
-
-The left, center, and right coin switches can share **one I-PAC2 coin input**: join only the terminals identified as COINL, COINC, and COINR for your cabinet. Connect each button to its chosen I-PAC2 input, then map the controls in **Settings → CONTROLS → CONFIGURE INPUTS...**. See [Input Mapping](../README.md#input-mapping).
+| Adapter | Label | Control / MAME input | I-PAC2 terminal | [Default key](https://www.ultimarc.com/control-interfaces/i-pacs/i-pac2/) |
+|---|---|---|---|---|
+| J4-1 or J4-12 | GND | Common ground for all switches | **GND** (one wire) | — |
+| J4-2 | COINL | Left coin (Coin 1) | **1COIN** (shared) | 5 |
+| J4-3 | START2 | Start 2 | **2STRT** | 2 |
+| J4-4 | START1 | Start 1 | **1STRT** | 1 |
+| J4-5 | COINR | Right coin (Coin 1) | **1COIN** (shared) | 5 |
+| J4-6 | COINC | Center coin (Coin 1) | **1COIN** (shared) | 5 |
+| J4-7 | SHIELD | Shield (Button 3) | **1SW3** | Space |
+| J4-8 | THRUST | Thrust (Button 2) | **1SW2** | Left Alt |
+| J4-9 | FIRE | Fire (Button 1) | **1SW1** | Left Ctrl |
+| J4-10 | RIGHT | Rotate right | **1RGHT** | Right arrow |
+| J4-11 | LEFT | Rotate left | **1LEFT** | Left arrow |
 
 ## Original button LEDs: J6
 
@@ -125,7 +134,7 @@ In **Settings → LEDS → LED SETUP**, configure outputs 1 and 2 as **MONO** st
 | Pi does not boot or restarts | J1 power cable, cabinet power, and supply voltage under load |
 | BeamForge is not detected | Separate USB data cable from the upper blue Pi socket to BeamForge |
 | No sound | Dongle output socket, J3 cable, selected audio output, volume, and original cabinet amplifier |
-| Wrong controls or coin actions | Correct Asteroids/Deluxe legend column and input mapping |
+| Wrong controls or coin actions | Match J4 to the printed column for your cabinet. Check **Settings → CONTROLS → CONFIGURE INPUTS...** and choose **SAVE AND EXIT** after changes. See [Input Mapping](../README.md#input-mapping). |
 | LEDs do not work | PACLED64 USB, J2 barrel-lead polarity, numbered outputs 1/2, and LED setup |
 
 The board also provides mounting for an original USB-DVG. If using it instead of BeamForge, use its appropriate USB cable and mounting hardware; the Pi/BeamForge stacking instructions apply only to the illustrated configuration.
