@@ -1,3 +1,20 @@
+### vectorpie-1.1.17
+
+
+● What's new
+
+  Added marquee effects: MARQUEE EFFECT animates the change from one marquee to the next (crossfade, slide, CRT, flip, wipe, glitch, doors, hyperspace or random).
+
+  VectorPie can display the time in the upper right corner of the game list and the screensaver, in 12 or 24 hours, in the time zone you choose.
+
+  Added a TIME ZONE setting to choose the cabinet's time zone.
+
+  Added an AUTO mode for DVG REFRESH that lets VectorPie pick the best refresh rate for your board. It is the new default.
+
+  Support for the Asteroids adapter's cocktail mode: the live control panel switches with each player's turn.
+
+
+
 ### vectorpie-1.1.16
 
 
