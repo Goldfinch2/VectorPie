@@ -62,19 +62,33 @@ To make a cable for your deflection board, use a **male 15-pin high-density D-su
  15  14  13  12  11
 ```
 
-| BeamForge J2 pin | Color monitor input | Monochrome monitor input |
-|---|---|---|
-| **1** | Red (R) | Leave open |
-| **2** | Green (G) | Leave open |
-| **3** | Blue (B) | **Intensity (Z)** |
-| **13** | X deflection | X deflection |
-| **14** | Y deflection | Y deflection |
-| **5, 6, 7, 8, 10** | Signal ground (GND) | Signal ground (GND) |
-| **4, 9, 11, 12, 15** | Leave open | Leave open |
+> **Never wire the monitor plug straight through to J2.** BeamForge pins **13 and 14** carry X and Y. On the WG6100 and Amplifone, those same pin numbers belong to the monitor power circuit.
+
+Unplug the cabinet before wiring. Follow the column for your monitor's **external input connector** and use the numbers molded into the housing. The diagram above applies only to the BeamForge end. A dash means leave that J2 pin disconnected.
+
+| BeamForge J2 pin | Signal | WG6100 P100 (15-pin) | Amplifone J100 (15-pin) | 19V2000 P100 (12-pin) |
+|---|---|---|---|---|
+| **1** | Red | 1 | 1 | — |
+| 6 | Red return | 4 | 4 | — |
+| **2** | Green | 2 | 2 | — |
+| 7 | Green return | 5 | 5 | — |
+| **3** | Blue or monochrome intensity (Z) | 3 | 3 | **1 (Z)** |
+| 8 | Blue or Z return | 6 | 6 | 4 |
+| **13** | X deflection | 7 | 7 | **3** |
+| 5 | X return | 10 | 10 | 6 |
+| **14** | Y deflection | 8 | 8 | **2** |
+| 10 | Y return | 11 | 11 | 5 |
+| 4, 9, 11, 12, 15 | Unused on BeamForge | — | — | — |
+
+J2 pins **5, 6, 7, 8 and 10** share signal ground. The table assigns one return wire to each signal. Twist each signal wire with its return and keep the metal shell separate from the signal returns.
+
+Keep the original monitor power wiring intact. Do not run wires from **WG6100 or Amplifone pins 12–15** or **19V2000 pins 7–12** to J2. Pin 9 on both color monitors is the key position and stays empty.
 
 For a **monochrome monitor**, set **B&W DISPLAY** to **YES** in **Settings → DVG → SETTINGS...**. Use pin 3 alone for Z. Never tie the RGB outputs together.
 
-Use the deflection board's wiring diagram to match the input signals at the other end. Connect signal ground through the numbered GND pins. The metal shell is a shield. With the cable disconnected at both ends, check continuity by pin number before applying power. Wire colors vary between cables.
+With the cable disconnected at both ends, check continuity by pin number before applying power. Wire colors vary between cables.
+
+Original wiring diagrams are available for the [WG6100 (sheet 12A)](https://arcarc.xmission.com/PDF_Arcade_Atari_Kee/Black_Widow/Black_Widow_SP-234_2nd_Printing.pdf#page=23), [Amplifone (sheet 11B)](https://arcarc.xmission.com/PDF_Arcade_Atari_Kee/Black_Widow/Black_Widow_SP-234_2nd_Printing.pdf#page=22) and [19V2000 (page 21)](https://arcarc.xmission.com/Web%20Archives/ionpool.net%20%28Dec-31-2020%29/arcade/asteroidtech/WG-19V2000.pdf#page=21).
 
 ## First startup
 
