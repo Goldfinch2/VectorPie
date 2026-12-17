@@ -4,7 +4,9 @@ This adapter connects VectorPie to an **Asteroids or Asteroids Deluxe cabinet** 
 
 [![Exploded Asteroids adapter assembly with I-PAC2, PACLED64, and the complete BeamForge and Pi assembly](images/assembly/asteroids-assembly-exploded.png)](images/assembly/asteroids-assembly-exploded.png)
 
-The drawing above shows a **BeamForge assembly** — BeamForge above a Raspberry Pi 5 with active cooler — plus an **Ultimarc I-PAC2** for the original controls and an **Ultimarc PACLED64** for the original button LEDs. The two Ultimarc boards are optional if those cabinet functions are not needed or are handled separately.
+The drawing above shows a **BeamForge assembly** — BeamForge above a Raspberry Pi 5 with active cooler — plus an **Ultimarc I-PAC2** for the original controls and an **Ultimarc PACLED64** for the Start button LEDs and optional cocktail panel switching. The two Ultimarc boards are optional if those cabinet functions are not needed or are handled separately.
+
+> **Cocktail cabinets require an extra wiring step at J6.** You can use one or both control panels without a PACLED64. [Choose how the panels work](#cocktail-player-selection) before powering on.
 
 ## Included with the adapter
 
@@ -74,11 +76,13 @@ At **J2**, **pin 1 / +5.1 V goes to the barrel plug's center contact**; **pin 2 
 
 ## Original cabinet controls: J4
 
+Use the table for your game cabinet. On a cocktail cabinet, both panels share the same five gameplay inputs on J4-7 through J4-11. Wire them to the I-PAC2 once, then [connect the panel grounds at J6](#cocktail-player-selection).
+
 ### Asteroids
 
 | Adapter | Label | Control / MAME input | I-PAC2 terminal | [Default key](https://www.ultimarc.com/control-interfaces/i-pacs/i-pac2/) |
 |---|---|---|---|---|
-| J4-1 or J4-12 | GND | Common ground for all switches | **GND** (one wire) | — |
+| J4-1 or J4-12 | GND | Adapter ground | **GND** (one wire) | — |
 | J4-2 | START2 | Start 2 | **2STRT** | 2 |
 | J4-3 | COINL | Left coin (Coin 1) | **1COIN** (shared) | 5 |
 | J4-4 | COINC | Center coin (Coin 1) | **1COIN** (shared) | 5 |
@@ -94,7 +98,7 @@ At **J2**, **pin 1 / +5.1 V goes to the barrel plug's center contact**; **pin 2 
 
 | Adapter | Label | Control / MAME input | I-PAC2 terminal | [Default key](https://www.ultimarc.com/control-interfaces/i-pacs/i-pac2/) |
 |---|---|---|---|---|
-| J4-1 or J4-12 | GND | Common ground for all switches | **GND** (one wire) | — |
+| J4-1 or J4-12 | GND | Adapter ground | **GND** (one wire) | — |
 | J4-2 | COINL | Left coin (Coin 1) | **1COIN** (shared) | 5 |
 | J4-3 | START2 | Start 2 | **2STRT** | 2 |
 | J4-4 | START1 | Start 1 | **1STRT** | 1 |
@@ -106,28 +110,44 @@ At **J2**, **pin 1 / +5.1 V goes to the barrel plug's center contact**; **pin 2 
 | J4-10 | RIGHT | Rotate right | **1RGHT** | Right arrow |
 | J4-11 | LEFT | Rotate left | **1LEFT** | Left arrow |
 
-## Original button LEDs: J6
+## Cocktail player selection
 
-Use PACLED64's **numbered sinking outputs**, not its **+** supply pins, for the J6 LED signals. The adapter supplies the original LED anodes through the cabinet harness.
+**Upright cabinets** use the J4 wiring above. Leave J6-3 and J6-4 disconnected.
 
-| J6 pin | Signal | Connection |
+**Asteroids and Asteroids Deluxe cocktail cabinets** have a separate ground return for each panel. Grounding a panel's return enables its buttons. Unplug the cabinet before fitting jumper wires. Use **J6-5 (GND)** for the jumpers. Never apply +5 V to either enable pin.
+
+| Option | J6 wiring | How the controls work |
 |---|---|---|
-| 1 | START1 LED | PACLED64 output **1** |
-| 2 | START2 LED | PACLED64 output **2** |
-| 3 | P1 ENABLE | Leave disconnected for an upright installation |
-| 4 | P2 ENABLE | Leave disconnected for an upright installation |
-| 5 | GND | Ground reference; ground is also shared through J2 |
+| **Player 1 panel only** | Jumper **J6-3 to J6-5**. Leave **J6-4** disconnected. | Both players take turns at the Player 1 panel. Use the game's **Upright** setting to keep the picture facing that side. |
+| **Both panels always active** | Connect **J6-3 and J6-4** to **J6-5**. | Either panel can control the ship at any time, even during the other player's turn. Use the game's **Cocktail** setting to flip the picture between turns. |
+| **Automatic turn switching** | Remove all J6 jumpers before connecting PACLED64 output **3** to **J6-3** and output **4** to **J6-4**. | Set the game's cabinet type to **Cocktail** and [configure outputs 3 and 4](#j6-wiring-for-start-leds-and-cocktail-controls). Only the active player's panel responds. |
 
-Pins 3 and 4 are cocktail player-enable signals, not additional start LEDs. Cocktail player selection is outside this installation guide. Do not connect a numbered PACLED64 output to J6 GND.
+On **Asteroids**, both Start buttons share the Player 1 ground return. Keep Player 1 enabled in menus and while waiting for a game to start. **Asteroids Deluxe** grounds both Start buttons separately from the panels.
 
-In **Settings → LEDS → LED SETUP**, configure outputs 1 and 2 as **MONO** start-button lamps and assign the corresponding controls. See [LED Lighting](../README.md#led-lighting).
+## J6 wiring for Start LEDs and cocktail controls
+
+If you want the original Start buttons to light up, connect J6-1 and J6-2 to the PACLED64's **numbered sinking outputs**. Leave these two pins disconnected if you omit the PACLED64. The adapter supplies the original LED anodes through the cabinet harness.
+
+In **Settings → LEDS → LED SETUP**, select your PACLED64 and set **TYPE** for each connected output. Use the new `panel1` and `panel2` choices only for automatic cocktail switching.
+
+| J6 pin | Signal | Connection | LED SETUP → TYPE |
+|---|---|---|---|
+| 1 | START1 LED | PACLED64 output **1** | `start` (MONO, INPUT 1) |
+| 2 | START2 LED | PACLED64 output **2** | `start` (MONO, INPUT 2) |
+| 3 | P1 ENABLE | PACLED64 output **3** for automatic switching only | `panel1` |
+| 4 | P2 ENABLE | PACLED64 output **4** for automatic switching only | `panel2` |
+| 5 | GND | Ground for [fixed panel jumpers](#cocktail-player-selection). Leave open for automatic switching. | — |
+
+**Choose either fixed jumpers or PACLED64 outputs 3 and 4. Never use both together.** Do not connect the PACLED64's **+** pins to J6 or a numbered output to J6 GND.
+
+If `panel1` and `panel2` are missing from **TYPE**, automatic switching requires a newer version of VectorPie. See [LED Lighting](../README.md#led-lighting).
 
 ## First startup and checks
 
 1. Check cabinet connector alignment, J2 polarity, GPIO seating, and all cable connections before switching on.
 2. Boot VectorPie and confirm **Settings → DVG → HARDWARE** reports **BEAMFORGE**. Follow the [BeamForge first-startup steps](beamforge-installation.md#first-startup) for monitor configuration and calibration.
 3. Check **Settings → AUDIO → OUTPUT** reports the intended device. Start with a low **MASTER VOLUME**, then raise it while checking the cabinet speaker.
-4. Test each button and coin input. Configure the two LED outputs if PACLED64 is fitted.
+4. If a PACLED64 is fitted, follow the [J6 wiring and LED SETUP table](#j6-wiring-for-start-leds-and-cocktail-controls) for the outputs you connected.
 
 | Symptom | Check |
 |---|---|
