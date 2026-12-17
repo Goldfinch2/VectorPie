@@ -18,7 +18,7 @@ BeamForge connects a Raspberry Pi running VectorPie to an arcade vector monitor.
 - A Raspberry Pi 5 with the active cooler installed and its fan connected.
 - Storage with the [VectorPie image installed](../README.md#download--installation).
 - A compatible arcade vector monitor.
-- A compatible cable to connect BeamForge to your monitor. For a **WG6100 CRT monitor**, see Barry's [DVG to Stock WG6100 cable at Vector Head Arcade](https://www.vectorheadarcade.com/product-page/dvg-to-stock-wg6100).
+- A compatible cable to connect BeamForge to your monitor. For a **WG6100 CRT monitor**, see Barry's [DVG to Stock WG6100 cable at Vector Head Arcade](https://www.vectorheadarcade.com/product-page/dvg-to-stock-wg6100). To build your own cable, see the [BeamForge J2 pinout](#vga-connector-pinout-for-beamforge-j2).
 - A suitable power source for the Raspberry Pi.
 
 ## Assemble BeamForge and the Pi
@@ -49,6 +49,32 @@ With the Pi PCB horizontal, **upper** means the USB socket farther from the PCB.
 ## Cabinet adapters
 
 To simplify connection to an existing cabinet, we offer adapter boards for [Asteroids / Asteroids Deluxe](asteroids-adapter-installation.md) and [Space Duel / Gravitar / Black Widow](space-duel-adapter-installation.md).
+
+## VGA connector pinout for BeamForge J2
+
+To make a cable for your deflection board, use a **male 15-pin high-density D-sub plug (DE-15 or HD15)**. BeamForge's VGA-style socket carries **analog vector signals**. Never connect it to a PC VGA port or a raster monitor.
+
+**Male plug, solder side facing you, wide edge up.** Pin 1 is at the upper right. This is also the view looking into the BeamForge socket. The pin side of the male plug is mirrored.
+
+```text
+  5   4   3   2   1
+   10   9   8   7   6
+ 15  14  13  12  11
+```
+
+| BeamForge J2 pin | Color monitor input | Monochrome monitor input |
+|---|---|---|
+| **1** | Red (R) | Leave open |
+| **2** | Green (G) | Leave open |
+| **3** | Blue (B) | **Intensity (Z)** |
+| **13** | X deflection | X deflection |
+| **14** | Y deflection | Y deflection |
+| **5, 6, 7, 8, 10** | Signal ground (GND) | Signal ground (GND) |
+| **4, 9, 11, 12, 15** | Leave open | Leave open |
+
+For a **monochrome monitor**, set **B&W DISPLAY** to **YES** in **Settings → DVG → SETTINGS...**. Use pin 3 alone for Z. Never tie the RGB outputs together.
+
+Use the deflection board's wiring diagram to match the input signals at the other end. Connect signal ground through the numbered GND pins. The metal shell is a shield. With the cable disconnected at both ends, check continuity by pin number before applying power. Wire colors vary between cables.
 
 ## First startup
 
