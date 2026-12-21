@@ -64,7 +64,23 @@ To make a cable for your deflection board, use a **male 15-pin high-density D-su
 
 > **Never wire the monitor plug straight through to J2.** BeamForge pins **13 and 14** carry X and Y. On the WG6100 and Amplifone, those same pin numbers belong to the monitor power circuit.
 
-Unplug the cabinet before wiring. Follow the column for your monitor's **external input connector** and use the numbers molded into the housing. The diagram above applies only to the BeamForge end. A dash means leave that J2 pin disconnected.
+Unplug the cabinet before wiring. The drawings show the mating faces of J2 and the monitor’s **external input connector**. Use the numbers molded into the housing. Select a drawing to open it at full size.
+
+[![Connector faces from left to right — BeamForge J2, the 15-pin WG6100 or Amplifone input, and the 12-pin 19V2000 input](images/assembly/beamforge-monitor-connectors.png)](images/assembly/beamforge-monitor-connectors.png)
+
+[WG6100 and Amplifone](#wg6100-and-amplifone) · [19V2000](#19v2000) · [Pinout table](#pinout-table)
+
+### WG6100 and Amplifone
+
+[![BeamForge J2 to WG6100 P100 or Amplifone J100, showing RGB, X, Y, signal returns, the empty key position and monitor power pins](images/assembly/beamforge-wg6100-amplifone.png)](images/assembly/beamforge-wg6100-amplifone.png)
+
+### 19V2000
+
+[![BeamForge J2 to 19V2000 P100, showing Z intensity, X, Y, signal returns and monitor power pins](images/assembly/beamforge-19v2000.png)](images/assembly/beamforge-19v2000.png)
+
+### Pinout table
+
+Follow the column for your monitor. A dash means leave that J2 pin disconnected.
 
 | BeamForge J2 pin | Signal | WG6100 P100 (15-pin) | Amplifone J100 (15-pin) | 19V2000 P100 (12-pin) |
 |---|---|---|---|---|
