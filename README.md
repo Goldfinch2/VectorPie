@@ -258,7 +258,7 @@ The vector monitor shows drifting asteroids and a bouncing VectorPie logo; HDMI 
 Screensaver apps replace the built-in screensaver on the vector monitor and react to the music.
 
 - **Settings → SCREENSAVERS → INSTALL...** installs them, like games (see [Game Packages](#game-packages)). **REMOVE...** removes one.
-- **SCREENSAVERS → SELECT** picks the screensaver: **VECTORPIE**, an installed app, or **RANDOM**.
+- **SCREENSAVERS → SCREENSAVER** picks the screensaver: **VECTORPIE**, an installed app, or **RANDOM**.
 
 ---
 
@@ -272,7 +272,8 @@ VectorPie is configured from its settings menu, with the cabinet controls. **Tab
 | GAMES    | REMOVE...      | Remove an installed game |
 | SCREENSAVERS | INSTALL...  | Install or update screensaver apps. See [Screensaver apps](#screensaver-apps). |
 | SCREENSAVERS | REMOVE...   | Remove a screensaver app |
-| SCREENSAVERS | SELECT      | The screensaver to use |
+| SCREENSAVERS | SCREENSAVER | The screensaver to use |
+| SCREENSAVERS | SCREENSAVER MUSIC | Play the music of screensavers that have their own |
 | AUDIO    | MASTER         | System volume |
 | AUDIO    | GAME MUSIC     | Music volume of the app store games |
 | AUDIO    | GAME EFFECTS   | Sound effects volume of the app store games |

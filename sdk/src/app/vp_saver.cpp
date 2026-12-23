@@ -220,10 +220,63 @@ void mapShared()
 
 }  // namespace
 
+// The controls the menu passes to a screensaver with its own music: one
+// byte each down a pipe (VP_SAVER_CONTROL names its file descriptor):
+// 'N' next track, 'L' the track list, 'U' / 'D' up / down, 'S' select.
+// vp_saver_skip adds an 'N' when there is no menu and no stand-in playing
+// (START 2 on a PC).
+static int g_nextRequests = 0;
+static std::string g_controls;      // waiting for vp_saver_control
+static int g_controlFd = -2;        // -2: not looked for yet, -1: none
+
+static void readControls()
+{
+#ifndef _WIN32
+    if (g_controlFd == -2) {
+        const char *s = getenv("VP_SAVER_CONTROL");
+        g_controlFd = s && *s ? atoi(s) : -1;
+        if (g_controlFd >= 0) fcntl(g_controlFd, F_SETFL, fcntl(g_controlFd, F_GETFL) | O_NONBLOCK);
+    }
+    if (g_controlFd < 0) return;
+    char buf[64];
+    ssize_t n;
+    while ((n = read(g_controlFd, buf, sizeof buf)) > 0)
+        for (ssize_t i = 0; i < n; i++) {
+            if (buf[i] == 'N') g_nextRequests++;
+            else if (g_controls.size() < 256) g_controls += buf[i];
+        }
+#endif
+}
+
 void vp_saver_attach(vp_audio *audio, const char *music_arg)
 {
     g_audio = audio;
     g_musicArg = music_arg ? music_arg : "";
+}
+
+int vp_saver_next(void)
+{
+    readControls();
+    const int n = g_nextRequests;
+    g_nextRequests = 0;
+    return n;
+}
+
+int vp_saver_control(void)
+{
+    readControls();
+    while (!g_controls.empty()) {
+        const char c = g_controls[0];
+        g_controls.erase(0, 1);
+        switch (c) {
+        case 'L': return VP_SAVER_LIST;
+        case 'U': return VP_SAVER_UP;
+        case 'D': return VP_SAVER_DOWN;
+        case 'S': return VP_SAVER_SELECT;
+        default:  break;                    // unknown: skipped
+        }
+    }
+    return 0;
 }
 
 void vp_saver_detach(void)
@@ -268,4 +321,5 @@ void vp_saver_skip(void)
     }
     StandIn &s = g_standIn;
     if (s.started && !s.tracks.empty() && g_audio) standInPlay(s, s.index + 1);
+    else g_nextRequests++;                  // a screensaver with its own music
 }

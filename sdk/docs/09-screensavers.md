@@ -24,7 +24,7 @@ kind = screensaver
 
 `vp-pack` then makes a **`.vps`** (not a `.vpk`). SETTINGS → SCREENSAVERS →
 INSTALL installs it apart from the games; it appears in
-**SETTINGS → SCREENSAVERS → SELECT** (next to the cabinet's own, VECTORPIE,
+**SETTINGS → SCREENSAVERS → SCREENSAVER** (next to the cabinet's own, VECTORPIE,
 and RANDOM). The cabinet starts it after the idle delay, on the board.
 
 ## The HDMI screen
@@ -89,6 +89,53 @@ as it leaves the cabinet, so it shrinks with the volume: scale it to its
 own largest sample for a picture that fills the screen. On the board, draw
 128 to 256 of its points (every 2nd to 4th) rather than all 512: the
 picture stays steady.
+
+## Its own music
+
+With one more line, the screensaver plays its own music instead of the
+cabinet's:
+
+```ini
+music = app
+```
+
+The menu then stops its playlist (no music, no DJ clips, no feed:
+`vp_saver_music` returns 0) and hands over the sound, as for a game; its
+music comes back when the cabinet wakes. The app plays its tracks with
+`vp_audio` like any game, and reads the skips with `vp_saver_next`:
+
+```c
+for (int n = vp_saver_next(); n > 0; n--) next_track();   /* in update() */
+```
+
+The cabinet's NEXT TRACK control (START 2 on a PC) adds one. A picture of
+the sound reads it back with `vp_audio_recent_stereo`.
+
+**A track list.** The menu also passes TAB or SERVICE, and, while the list
+is open, up, down and select; `vp_saver_control` returns them one at a
+time (`VP_SAVER_LIST`, `VP_SAVER_UP`, `VP_SAVER_DOWN`, `VP_SAVER_SELECT`, 0
+when none is waiting):
+
+```c
+for (int c; (c = vp_saver_control()) != 0; ) {
+    if (c == VP_SAVER_LIST)        listing = !listing;
+    else if (c == VP_SAVER_UP)     pick--;
+    else if (c == VP_SAVER_DOWN)   pick++;
+    else if (c == VP_SAVER_SELECT) { play(pick); listing = 0; }
+}
+```
+
+The menu keeps track of the list the same way: LIST opens it and closes
+it, SELECT closes it. Any other control wakes the cabinet, list or not.
+
+**Silent.** The owner chooses (SETTINGS -> SCREENSAVERS -> SCREENSAVER
+MUSIC): ON (the app's music, as above) or OFF. With OFF the app runs as
+usual on a silent sound device: its tracks play on, unheard, and
+`vp_audio_recent` still returns its mix, so a picture drawn from its own
+sound keeps moving. The cabinet's music plays on meanwhile, as for any
+screensaver (none when the owner turned it off): NEXT TRACK skips it, and
+the feed is there; TAB / SERVICE and the list still go to the app, which
+picks what it draws.
 
 ## Saving the screen
 

@@ -36,6 +36,7 @@ hiscores     = yes             ; yes = save/highscores.txt (vp_hiscore), shown i
                                ; the menu's hint bar; or a relative path; or no
 kind         = game            ; optional: game (the default), or screensaver
 hdmi         = menu            ; optional, screensavers: menu (the default) or app
+music        = menu            ; optional, screensavers: menu (the default) or app
 
 [dvg]                          ; optional: settings for the USB-DVG
 frame_hz     = 30              ; frames a second on it
@@ -55,7 +56,8 @@ starts a comment.
 **`kind = screensaver`** makes a screensaver app, not a game: `vp-pack` then
 writes a **`.vps`** instead of a `.vpk`, which the cabinet installs apart
 from its games and offers in its SCREENSAVER setting. **`hdmi = app`** gives
-it the HDMI screen for its marquee while it runs. See
+it the HDMI screen for its marquee while it runs. **`music = app`** has it
+play its own music instead of the cabinet's. See
 [09 — Screensavers](09-screensavers.md).
 
 ## Running
